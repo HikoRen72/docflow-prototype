@@ -1,0 +1,5 @@
+.git
+.env
+.env.*
+docflow-private
+*.log

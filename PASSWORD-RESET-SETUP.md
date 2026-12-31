@@ -36,3 +36,16 @@ The reset token is random, stored only as a hash, expires after 45 minutes, and
 is invalidated after use. Reset links use the local computer address, so open
 the email link on the same computer while DocFlow is running. This is a local
 prototype; do not expose the development server to the public internet.
+
+## 3. Online demo on Render
+
+The repository includes a Render Blueprint and Dockerfile for a public demo.
+In Render, create a new Blueprint from this repository and deploy it. Render
+will provide an `onrender.com` URL; anyone with that URL can open the demo.
+
+The hosted app uses demo accounts (`staff1`, `committee1`, or `secretariat1`)
+with password `1234`. Do not use real or confidential information. Hosted
+working papers and meetings are saved in each visitor's browser, not shared
+between visitors or devices. Render's free service may take about a minute to
+wake after being idle, and server-side account changes can be lost when it
+restarts. Password-reset emails are not configured for the hosted demo.

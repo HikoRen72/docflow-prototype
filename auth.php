@@ -17,7 +17,8 @@ function respond(int $status, array $data): void
 
 function configuredAccounts(): array
 {
-    $accounts = require __DIR__ . DIRECTORY_SEPARATOR . 'accounts.php';
+    $accountFile = getenv('DOCFLOW_DEMO_MODE') === '1' ? 'demo-accounts.php' : 'accounts.php';
+    $accounts = require __DIR__ . DIRECTORY_SEPARATOR . $accountFile;
     if (!is_array($accounts)) {
         throw new RuntimeException('The accounts configuration is invalid.');
     }
