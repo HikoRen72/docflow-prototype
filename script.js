@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'docflow_session';
+const ACCOUNT_STORAGE_KEY = 'docflow_demo_accounts';
 const PAPER_STORAGE_KEY = 'docflow_working_papers';
 const MEETING_STORAGE_KEY = 'docflow_meetings';
 const NOTIFICATION_READ_STORAGE_KEY = 'docflow_read_notifications';
@@ -8,6 +9,15 @@ const PAPER_ATTACHMENTS_STORE_NAME = 'paper-attachments';
 let minutesRenderVersion = 0;
 let committeeApprovedRenderVersion = 0;
 let committeeMinutePreviewUrl = '';
+
+const defaultAccounts = {
+  staff1: { username: 'staff1', password: '1234', name: 'Putra', roleKey: 'staff', role: 'KHTC Staff' },
+  staff2: { username: 'staff2', password: '1234', name: 'Ammar', roleKey: 'staff', role: 'KHTC Staff' },
+  committee1: { username: 'committee1', password: '1234', name: 'Ibrahim', roleKey: 'committee', role: 'JKPA Committee Panel' },
+  committee2: { username: 'committee2', password: '1234', name: 'Yan', roleKey: 'committee', role: 'JKPA Committee Panel' },
+  secretariat1: { username: 'secretariat1', password: '1234', name: 'Balqis', roleKey: 'secretariat', role: 'Secretariat' },
+  secretariat2: { username: 'secretariat2', password: '1234', name: 'Yasmin', roleKey: 'secretariat', role: 'Secretariat' }
+};
 
 const rolePages = {
   staff: 'staff.html',
@@ -35,6 +45,57 @@ function getSession() {
 
 function setSession(user) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+}
+
+function getAccounts() {
+  const raw = localStorage.getItem(ACCOUNT_STORAGE_KEY);
+  if (!raw) {
+    localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(defaultAccounts));
+    return defaultAccounts;
+  }
+
+  const accounts = JSON.parse(raw);
+  if (!accounts || typeof accounts !== 'object' || Array.isArray(accounts)) {
+    throw new Error('Saved demo accounts are invalid. Please clear the browser storage and try again.');
+  }
+  let changed = false;
+  Object.entries(defaultAccounts).forEach(([username, defaults]) => {
+    const account = accounts[username];
+    if (!account || typeof account !== 'object') {
+      accounts[username] = { ...defaults };
+      changed = true;
+      return;
+    }
+    for (const field of ['username', 'name', 'roleKey', 'role']) {
+      if (account[field] !== defaults[field]) {
+        account[field] = defaults[field];
+        changed = true;
+      }
+    }
+  });
+  if (changed) localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(accounts));
+  return accounts;
+}
+
+function authenticateAccount(username, password) {
+  const accounts = getAccounts();
+  const account = Object.prototype.hasOwnProperty.call(accounts, username) ? accounts[username] : null;
+  if (!account || account.password !== password) return null;
+
+  return {
+    username: account.username,
+    name: account.name,
+    roleKey: account.roleKey,
+    role: account.role
+  };
+}
+
+function updateLocalPassword(username, password) {
+  const accounts = getAccounts();
+  if (!Object.prototype.hasOwnProperty.call(accounts, username)) return false;
+  accounts[username].password = password;
+  localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(accounts));
+  return true;
 }
 
 function clearSession() {
@@ -967,7 +1028,7 @@ function getCommitteeMinutesDialog() {
 
 async function viewCommitteeMinute(minuteId) {
   const session = getSession();
-  if (session?.roleKey !== 'committee' || session.username !== 'committee2') return;
+  if (session?.roleKey !== 'committee' || session.username !== 'committee1') return;
   const dialog = getCommitteeMinutesDialog();
 
   try {
@@ -1321,7 +1382,7 @@ async function renderCommitteeApprovedPapers(papers = getPapers()) {
   const container = document.getElementById('committeeApprovedPapersList');
   container.innerHTML = '<div class="empty-state-box">Loading approved papers…</div>';
   try {
-    const minutes = session.username === 'committee2' ? await getMeetingMinutes() : [];
+    const minutes = session.username === 'committee1' ? await getMeetingMinutes() : [];
     if (renderVersion !== committeeApprovedRenderVersion) return;
     const currentSession = getSession();
     if (currentSession?.roleKey !== 'committee') {
@@ -1330,7 +1391,7 @@ async function renderCommitteeApprovedPapers(papers = getPapers()) {
     }
 
     const minutesByPaper = new Map();
-    if (currentSession.username === 'committee2') {
+    if (currentSession.username === 'committee1') {
       [...minutes]
         .sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt))
         .forEach((minute) => {
@@ -1344,7 +1405,7 @@ async function renderCommitteeApprovedPapers(papers = getPapers()) {
     container.innerHTML = approvedPapers.length
       ? approvedPapers.map((paper) => {
           const minute = minutesByPaper.get(paper.id);
-          const minuteAction = currentSession.username !== 'committee2'
+          const minuteAction = currentSession.username !== 'committee1'
             ? ''
             : minute
             ? `<span class="committee-minutes-file">${escapeHTML(minute.fileName)}</span><button type="button" class="mini-btn secondary committee-view-minutes" data-id="${escapeHTML(minute.id)}">View minutes</button>`
@@ -1457,7 +1518,7 @@ function initLoginPage() {
       event.preventDefault();
 
       const username = document.getElementById('username').value.trim();
-      const password = document.getElementById('password').value.trim();
+      const password = document.getElementById('password').value;
       if (!username || !password) {
         showMessage(message, 'Please enter both username and password.', 'error');
         return;
@@ -1466,10 +1527,11 @@ function initLoginPage() {
       const submitButton = form.querySelector('button[type="submit"]');
       submitButton.disabled = true;
       try {
-        const result = await postAuthAction('login', { username, password });
-        setSession(result.user);
+        const user = authenticateAccount(username, password);
+        if (!user) throw new Error('Invalid username or password.');
+        setSession(user);
         showMessage(message, 'Sign in successful. Opening your workspace…', 'success');
-        setTimeout(() => redirectRolePage(result.user.roleKey), 400);
+        setTimeout(() => redirectRolePage(user.roleKey), 400);
       } catch (error) {
         showMessage(message, error.message, 'error');
       } finally {
@@ -1485,31 +1547,6 @@ function initLoginPage() {
   }
 }
 
-async function postAuthAction(action, data) {
-  let response;
-  try {
-    response = await fetch(new URL('auth.php', window.location.href), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action, ...data })
-    });
-  } catch {
-    const message = window.location.protocol === 'file:'
-      ? 'This page was opened directly. Double-click Start DocFlow.bat in the project folder to launch the app.'
-      : 'Could not reach the local DocFlow server. Double-click Start DocFlow.bat in the project folder to launch it.';
-    throw new Error(message);
-  }
-
-  let result;
-  try {
-    result = await response.json();
-  } catch {
-    throw new Error('The local DocFlow server did not return a valid response. Start it with Start DocFlow.bat.');
-  }
-  if (!response.ok) throw new Error(result.error || 'The request could not be completed.');
-  return result;
-}
-
 function initForgotPasswordPage() {
   const form = document.getElementById('forgotPasswordForm');
   const message = document.getElementById('resetMessage');
@@ -1517,38 +1554,13 @@ function initForgotPasswordPage() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const submitButton = form.querySelector('button[type="submit"]');
-    submitButton.disabled = true;
-    try {
-      await postAuthAction('forgot-password', {
-        username: document.getElementById('resetUsername').value.trim()
-      });
-      showMessage(message, 'If that account has a registered email address, a reset link will be sent shortly.', 'success');
-      form.reset();
-    } catch (error) {
-      showMessage(message, error.message, 'error');
-    } finally {
-      submitButton.disabled = false;
-    }
-  });
-}
-
-function initResetPasswordPage() {
-  const form = document.getElementById('newPasswordForm');
-  const message = document.getElementById('resetMessage');
-  if (!form) return;
-
-  const token = new URLSearchParams(window.location.search).get('token');
-  if (!token) {
-    showMessage(message, 'This reset link is missing its token. Request a new link.', 'error');
-    form.querySelector('button[type="submit"]').disabled = true;
-    return;
-  }
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const password = document.getElementById('newPassword').value;
+    const username = document.getElementById('resetUsername').value.trim();
+    const password = document.getElementById('resetPassword').value;
     const confirmation = document.getElementById('confirmPassword').value;
+    if (password.length < 4) {
+      showMessage(message, 'Use a password with at least 4 characters.', 'error');
+      return;
+    }
     if (password !== confirmation) {
       showMessage(message, 'The passwords do not match.', 'error');
       return;
@@ -1557,8 +1569,10 @@ function initResetPasswordPage() {
     const submitButton = form.querySelector('button[type="submit"]');
     submitButton.disabled = true;
     try {
-      await postAuthAction('reset-password', { token, password });
-      showMessage(message, 'Your password has been updated. You can now sign in.', 'success');
+      if (!updateLocalPassword(username, password)) {
+        throw new Error('That demo username was not found.');
+      }
+      showMessage(message, 'Password updated in this browser. You can now sign in with it.', 'success');
       form.reset();
     } catch (error) {
       showMessage(message, error.message, 'error');
@@ -1847,7 +1861,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (document.body.classList.contains('auth-page')) initLoginPage();
   if (document.body.classList.contains('forgot-password-page')) initForgotPasswordPage();
-  if (document.body.classList.contains('reset-password-page')) initResetPasswordPage();
   if (document.body.classList.contains('dashboard-page')) initDashboardPage();
   if (document.body.classList.contains('form-page')) initWorkingPaperForm();
 });
