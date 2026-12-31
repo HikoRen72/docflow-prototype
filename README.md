@@ -3,6 +3,8 @@
 DocFlow is a browser-based prototype. It does not need PHP, XAMPP, a database,
 or an email account.
 
+**Live system:** [Open DocFlow](https://hikoren72.github.io/docflow-prototype/)
+
 ## Run on Windows
 
 1. Double-click **Start DocFlow.bat**.
