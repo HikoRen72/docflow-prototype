@@ -37,15 +37,18 @@ is invalidated after use. Reset links use the local computer address, so open
 the email link on the same computer while DocFlow is running. This is a local
 prototype; do not expose the development server to the public internet.
 
-## 3. Online demo on Render
+## 3. Run a demo in GitHub Codespaces
 
-The repository includes a Render Blueprint and Dockerfile for a public demo.
-In Render, create a new Blueprint from this repository and deploy it. Render
-will provide an `onrender.com` URL; anyone with that URL can open the demo.
+Open this repository on GitHub, select **Code** > **Codespaces** > **Create
+codespace on main**, and wait for setup to finish. The PHP server starts
+automatically and opens the forwarded demo port. Copy the URL from the
+**Ports** tab and share it with your lecturer. Port visibility is public, so
+anyone with the URL can access the demo while the Codespace is running. Keep
+the Codespace running during the demonstration.
 
-The hosted app uses demo accounts (`staff1`, `committee1`, or `secretariat1`)
-with password `1234`. Do not use real or confidential information. Hosted
-working papers and meetings are saved in each visitor's browser, not shared
-between visitors or devices. Render's free service may take about a minute to
-wake after being idle, and server-side account changes can be lost when it
-restarts. Password-reset emails are not configured for the hosted demo.
+The Codespace uses demo accounts (`staff1`, `committee1`, or `secretariat1`)
+with password `1234`. Do not enter real or confidential information.
+Working papers and meetings are saved in each visitor's browser, not shared
+between visitors or devices. The Codespace needs to be running for the URL to
+work, and GitHub Codespaces usage limits or charges may apply. Password-reset
+emails are not configured for the demo.

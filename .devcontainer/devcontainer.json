@@ -1,0 +1,22 @@
+{
+  "name": "DocFlow Demo",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/php:1": {
+      "version": "8.3"
+    }
+  },
+  "containerEnv": {
+    "DOCFLOW_DEMO_MODE": "1",
+    "DOCFLOW_DATA_DIR": "/tmp/docflow-private"
+  },
+  "postStartCommand": "php -S 0.0.0.0:8000 -t . > /tmp/docflow-php.log 2>&1 &",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "DocFlow Demo",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    }
+  }
+}

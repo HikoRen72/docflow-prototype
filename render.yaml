@@ -1,7 +1,0 @@
-services:
-  - type: web
-    name: docflow-prototype
-    runtime: docker
-    plan: free
-    branch: main
-    healthCheckPath: /
