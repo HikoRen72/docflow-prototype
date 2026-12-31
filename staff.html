@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Portal | DocFlow</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="staff-page" class="dashboard-page">
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <span>DocFlow</span>
+        </div>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="staff.html" class="active" aria-current="page">Dashboard</a>
+          <a href="create-working-paper.html">Create Working Paper</a>
+          <a href="manage-working-papers.html">Current Working Papers</a>
+        </nav>
+
+        <div class="nav-alert" aria-label="Notifications">
+          <span class="nav-alert-icon">🔔</span>
+          <span id="notificationCount" class="nav-alert-badge">0</span>
+          <div class="nav-alert-panel">
+            <div class="notification-panel-head">
+              <strong>Notifications</strong>
+              <button type="button" id="markAllNotificationsRead" class="mini-btn secondary">Read all</button>
+            </div>
+            <ul id="notificationList"></ul>
+          </div>
+        </div>
+
+        <button id="logoutBtn" class="btn btn-primary">Logout</button>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+      <section class="page-hero">
+        <div class="container dashboard-topbar">
+          <div>
+            <span class="eyebrow">Staff Portal</span>
+            <h1>KHTC Staff</h1>
+          </div>
+          <div class="user-box">
+            <div class="avatar">S</div>
+            <div>
+              <strong id="userName">Staff</strong>
+              <small id="userRole">KHTC Staff</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container dashboard-layout">
+          <div class="cards-grid double">
+            <div class="card">
+              <div class="card-head">
+                <h3>Upcoming meetings &amp; deadlines</h3>
+              </div>
+              <div id="staffMeetingList" class="list-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3>Working Paper Status</h3>
+              </div>
+              <div class="metric-stack">
+                <div class="metric-item">
+                  <span>In workflow</span>
+                  <strong id="submittedCount">0</strong>
+                </div>
+                <div class="metric-item">
+                  <span>Pending</span>
+                  <strong id="pendingCount">0</strong>
+                </div>
+                <button type="button" class="metric-item approved-metric-trigger" aria-haspopup="dialog">
+                  <span>Approved</span>
+                  <strong id="approvedCount">0</strong>
+                  <span class="approved-metric-hint">View approved papers</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cards-grid">
+            <div class="card nav-section" id="staff-papers">
+              <div class="card-head">
+                <h3>Manage Working Papers</h3>
+                <div class="card-actions">
+                  <a href="create-working-paper.html" class="mini-btn">Create</a>
+                  <a href="manage-working-papers.html" class="mini-btn secondary">View All</a>
+                </div>
+              </div>
+              <ul id="staffPaperList" class="task-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

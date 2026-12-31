@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f5fb" />
+    <title>DocFlow | Document Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <section class="auth-panel auth-left" aria-labelledby="welcomeTitle">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">D</div>
+          <span>DocFlow</span>
+        </div>
+
+        <span class="eyebrow">A calmer way to work</span>
+        <h1 id="welcomeTitle">Your documents, in good order.</h1>
+        <p>
+          One clear workspace for working papers, meetings, decisions, and the
+          people moving them forward.
+        </p>
+
+        <ul class="feature-list">
+          <li>Track every paper from draft to decision</li>
+          <li>See papers waiting for your review</li>
+          <li>Record committee decisions and requested changes</li>
+          <li>Follow each paper through its full review history</li>
+        </ul>
+      </section>
+
+      <section class="auth-panel auth-right" aria-labelledby="loginTitle">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h2 id="loginTitle">Welcome back</h2>
+            <span class="badge-soft">Local demo</span>
+          </div>
+
+          <form id="loginForm" class="auth-form">
+            <label for="username">
+              <span>Username</span>
+              <input
+                id="username"
+                type="text"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+              />
+            </label>
+
+            <label for="password">
+              <span>Password</span>
+              <input
+                id="password"
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+            </label>
+
+            <button type="submit" class="btn btn-primary auth-btn">Sign in</button>
+            <button type="button" id="forgotPassword" class="btn btn-secondary auth-btn small-btn">
+              Forgot password?
+            </button>
+          </form>
+
+          <div id="loginMessage" class="form-message info" aria-live="polite">
+            Demo accounts use password 1234. Double-click Start DocFlow.bat to open the app.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

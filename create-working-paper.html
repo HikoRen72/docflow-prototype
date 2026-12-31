@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Working Paper | DocFlow</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="dashboard-page form-page">
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <span>DocFlow</span>
+        </div>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="staff.html">Dashboard</a>
+          <a href="create-working-paper.html" class="active" aria-current="page">Create Paper</a>
+          <a href="manage-working-papers.html">My Papers</a>
+        </nav>
+
+        <button id="logoutBtn" class="btn btn-primary">Logout</button>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+      <section class="page-hero">
+        <div class="container dashboard-topbar">
+          <div>
+            <span class="eyebrow">Staff Portal</span>
+            <h1>Create Working Paper</h1>
+          </div>
+          <div class="user-box">
+            <div class="avatar">S</div>
+            <div>
+              <strong id="userName">Staff</strong>
+              <small id="userRole">KHTC Staff</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-shell">
+        <div class="form-header">
+          <div class="container section-header">
+            <h2>Working Paper Details</h2>
+            <span class="status pending">Draft</span>
+          </div>
+        </div>
+
+        <div class="form-body">
+          <form id="workingPaperForm" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="paperTitle">Working Paper Title</label>
+                <input id="paperTitle" name="paperTitle" type="text" placeholder="e.g. Strategic Review for 2027 Budget" required />
+              </div>
+
+              <div class="field">
+                <label for="department">Department</label>
+                <select id="department" name="department" required>
+                  <option value="">Select department</option>
+                  <option>Finance</option>
+                  <option>Operations</option>
+                  <option>Human Resource</option>
+                  <option>Planning & Strategy</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="meeting">Meeting / Committee</label>
+                <select id="meeting" name="meeting" required>
+                  <option value="">Select a scheduled meeting</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="owner">Person-in-charge assigned</label>
+                <input id="owner" name="owner" type="text" placeholder="Staff name" required />
+              </div>
+
+              <div class="field">
+                <label>Meeting date and submission deadline</label>
+                <div id="meetingScheduleInfo" class="schedule-info" aria-live="polite">
+                  Select a scheduled meeting to see its date and paper deadline.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="estimatedBudget">Estimated budget (RM)</label>
+                <input id="estimatedBudget" name="estimatedBudget" type="number" min="0" step="0.01" placeholder="e.g. 10000.00" required />
+              </div>
+
+              <div class="field">
+                <label for="startDate">Start date</label>
+                <input id="startDate" name="startDate" type="date" required />
+              </div>
+
+              <div class="field">
+                <label for="endDate">End date</label>
+                <input id="endDate" name="endDate" type="date" required />
+              </div>
+
+              <div class="field">
+                <label for="targetParticipants">Target participants</label>
+                <input id="targetParticipants" name="targetParticipants" type="number" min="1" step="1" placeholder="e.g. 50" required />
+              </div>
+
+              <div class="field">
+                <label for="location">Location</label>
+                <input id="location" name="location" type="text" placeholder="e.g. Main conference room" required />
+              </div>
+
+              <div class="field full">
+                <label for="summary">Summary / Objective</label>
+                <textarea id="summary" name="summary" placeholder="Briefly describe the purpose, background, and key issues covered by this working paper..." required></textarea>
+              </div>
+
+              <div class="field full">
+                <label for="paperAttachment">Upload Supporting File</label>
+                <input
+                  id="paperAttachment"
+                  name="paperAttachment"
+                  type="file"
+                  accept=".doc,.docx,.jpeg,.jpg,.png,.pdf,.xls,.xlsx"
+                  aria-describedby="paperAttachmentInfo"
+                />
+                <small id="paperAttachmentInfo" class="field-hint" aria-live="polite">
+                  Optional. Allowed: Word (.doc, .docx), JPEG, PNG, PDF, and Excel (.xls, .xlsx).
+                </small>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <a href="staff.html" class="btn btn-secondary btn-ghost">Back to Dashboard</a>
+              <button type="button" id="saveDraftBtn" class="btn btn-secondary btn-ghost">Save Draft</button>
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+
+            <div id="formMessage" class="form-message info" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Working Papers | DocFlow</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="manage-page" class="dashboard-page">
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <span>DocFlow</span>
+        </div>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="staff.html">Dashboard</a>
+          <a href="create-working-paper.html">Create Working Paper</a>
+          <a href="manage-working-papers.html" class="active" aria-current="page">Current Working Papers</a>
+        </nav>
+
+        <div class="nav-alert" aria-label="Notifications">
+          <span class="nav-alert-icon">🔔</span>
+          <span id="notificationCount" class="nav-alert-badge">0</span>
+          <div class="nav-alert-panel">
+            <div class="notification-panel-head">
+              <strong>Notifications</strong>
+              <button type="button" id="markAllNotificationsRead" class="mini-btn secondary">Read all</button>
+            </div>
+            <ul id="notificationList"></ul>
+          </div>
+        </div>
+
+        <button id="logoutBtn" class="btn btn-primary">Logout</button>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+      <section class="page-hero">
+        <div class="container dashboard-topbar">
+          <div>
+            <span class="eyebrow">Staff Portal</span>
+            <h1>Manage Working Papers</h1>
+          </div>
+          <div class="user-box">
+            <div class="avatar">S</div>
+            <div>
+              <strong id="userName">Staff</strong>
+              <small id="userRole">KHTC Staff</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="card">
+          <div class="card-head">
+            <h3>All Working Papers</h3>
+            <div class="card-actions">
+              <a href="create-working-paper.html" class="mini-btn">Create New</a>
+              <a href="staff.html" class="mini-btn secondary">Dashboard</a>
+            </div>
+          </div>
+          <div id="managePaperList" class="list-box"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Committee Portal | DocFlow</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="committee-page" class="dashboard-page">
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <span>DocFlow</span>
+        </div>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="committee.html" class="active" aria-current="page">Dashboard</a>
+          <a href="#committee-review">Review Queue</a>
+        </nav>
+
+        <div class="nav-alert" aria-label="Notifications">
+          <span class="nav-alert-icon">🔔</span>
+          <span id="notificationCount" class="nav-alert-badge">0</span>
+          <div class="nav-alert-panel">
+            <div class="notification-panel-head">
+              <strong>Notifications</strong>
+              <button type="button" id="markAllNotificationsRead" class="mini-btn secondary">Read all</button>
+            </div>
+            <ul id="notificationList"></ul>
+          </div>
+        </div>
+
+        <button id="logoutBtn" class="btn btn-primary">Logout</button>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+      <section class="page-hero">
+        <div class="container dashboard-topbar">
+          <div>
+            <span class="eyebrow">Committee Portal</span>
+            <h1>JKPA Committee Panel</h1>
+          </div>
+          <div class="user-box">
+            <div class="avatar">C</div>
+            <div>
+              <strong id="userName">Committee</strong>
+              <small id="userRole">JKPA Committee Panel</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container dashboard-layout">
+          <div class="cards-grid double">
+            <div class="card card-main nav-section" id="committee-review">
+              <div class="card-head">
+                <h3>Committee Review Queue</h3>
+                <span class="status review">Review Queue</span>
+              </div>
+              <div id="committeePaperList" class="list-box"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Decision Summary</h3>
+              </div>
+              <div class="metric-stack">
+                <div class="metric-item">
+                  <span>Approved</span>
+                  <strong id="committeeApprovedCount">0</strong>
+                </div>
+                <div class="metric-item">
+                  <span>Returned for changes</span>
+                  <strong id="committeeReturnedCount">0</strong>
+                </div>
+                <div class="metric-item">
+                  <span>Waiting for review</span>
+                  <strong id="committeeWaitingCount">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cards-grid">
+            <section id="committeeApprovedSection" class="card nav-section" aria-labelledby="committeeApprovedTitle" hidden>
+              <div class="card-head">
+                <h3 id="committeeApprovedTitle">Approved working papers</h3>
+                <span class="status approved">Approved</span>
+              </div>
+              <p class="minutes-help">All approved working papers are listed here.</p>
+              <div id="committeeApprovedPapersList" class="list-box" aria-live="polite"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
